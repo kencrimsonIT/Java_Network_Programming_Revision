@@ -1,8 +1,9 @@
 package Test_2.Task_2;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Transaction {
+public class Transaction implements Serializable {
     private int accountNumber;
     private String action;
     private LocalDate transactionDate;

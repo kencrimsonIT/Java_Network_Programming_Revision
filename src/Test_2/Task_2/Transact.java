@@ -11,4 +11,5 @@ public interface Transact extends Remote {
     void withdraw(int accountNumber, String param) throws RemoteException;
     int getBalance(int accountNumber) throws RemoteException;
     List<Transaction> getTransactions(int accountNumber) throws RemoteException;
+    int getAccountNumber(String username) throws RemoteException;
 }

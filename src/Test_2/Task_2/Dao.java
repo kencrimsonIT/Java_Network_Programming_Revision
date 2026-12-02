@@ -147,4 +147,17 @@ public class Dao {
         }
         return null;
     }
+
+    public int getAccountNumber(String username) {
+        String query = "SELECT account_number FROM users WHERE username=?";
+        try {
+            this.preparedStatement = connection.prepareStatement(query);
+            this.preparedStatement.setString(1, username);
+            this.resultSet = this.preparedStatement.executeQuery();
+            if (this.resultSet.next()) return this.resultSet.getInt("account_number");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }

@@ -15,15 +15,15 @@ public class BankingProcess {
     private static final int PORT = 1099;
 
     private Registry registry;
-    private Socket socket;
     private BufferedReader userIn;
     private PrintWriter userOut;
     private Transact transactDao;
 
     public BankingProcess() throws IOException, NotBoundException {
         registry = LocateRegistry.getRegistry("localhost", PORT);
-        this.userIn = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
-        this.userOut = new PrintWriter(this.socket.getOutputStream(), true);
+        this.transactDao = (Transact) registry.lookup("Transact");
+        this.userIn = new BufferedReader(new InputStreamReader(System.in));
+        this.userOut = new PrintWriter(System.out, true);
     }
 
     public void run() {
@@ -68,13 +68,14 @@ public class BankingProcess {
                         if (username == null) {
                             sendResponse(userOut, "Please enter your username.");
                             continue;
-                        }
-
-                        if (this.transactDao.checkLogin(username, param)) {
+                        } else if (this.transactDao.checkLogin(username, param)) {
+                            accountNumber = transactDao.getAccountNumber(username);
+                            isLoggedIn = true;
                             sendResponse(userOut, "Logged in successfully.");
                         } else {
                             sendResponse(userOut, "Logged in failure.");
                         }
+                        break;
 
                     default:
                         sendResponse(userOut, "Unknown syntax.");

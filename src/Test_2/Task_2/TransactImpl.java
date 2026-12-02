@@ -38,4 +38,9 @@ public class TransactImpl extends UnicastRemoteObject implements Transact {
     public List<Transaction> getTransactions(int accountNumber) {
         return new Dao().getTransactions(accountNumber);
     }
+
+    @Override
+    public int getAccountNumber(String username) throws RemoteException {
+        return new Dao().getAccountNumber(username);
+    }
 }
