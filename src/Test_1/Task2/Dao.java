@@ -10,7 +10,7 @@ public class Dao {
     private ResultSet rs;
 
     public Dao() {
-        String driver = "net.ucanaccess.jsbc.UcanaccessDriver";
+        /*String driver = "net.ucanaccess.jsbc.UcanaccessDriver";
         String url = "jdbc:ucanaccess://D:\\Network Programming\\Database\\product.accdb";
 
         try {
@@ -20,10 +20,46 @@ public class Dao {
             e.printStackTrace();
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
+        }*/
+
+        /*String driver = "net.ucanaccess.jdbc.UcanaccessDriver";
+        String url = "jdbc:ucanaccess://D:\\Network Programming\\Database\\product.accdb";
+
+        try {
+            Class.forName(driver);
+            this.conn = DriverManager.getConnection(url);
+        } catch (ClassNotFoundException | SQLException e) {
+            e.printStackTrace();
+        }*/
+
+        String driver = "net.ucanaccess.jdbc.UcanaccessDriver";
+        String url = "jdbc:ucanaccess://D:\\Network Programming\\Database\\product.accdb";
+
+        try {
+            Class.forName(driver);
+            this.conn = DriverManager.getConnection(url);
+        } catch (ClassNotFoundException | SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
     public void closeConnection() {
+        /*try {
+            if (this.conn != null) this.conn.close();
+            if (this.ps != null) this.ps.close();
+            if (this.rs != null) this.rs.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }*/
+
+        /*try {
+            if (this.conn != null) this.conn.close();
+            if (this.ps != null) this.ps.close();
+            if (this.rs != null) this.rs.close();;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }*/
+
         try {
             if (this.conn != null) this.conn.close();
             if (this.ps != null) this.ps.close();
